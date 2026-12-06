@@ -82,7 +82,12 @@ public class SecurityConfig {
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             )
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/auth/login", "/h2-console/**").permitAll()
+                .requestMatchers(
+                    "/auth/login",
+                    "/auth/refresh",
+                    "/auth/logout",
+                    "/h2-console/**"
+                ).permitAll()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .requestMatchers("/agent/**").hasRole("USER")
                 .anyRequest().authenticated()
